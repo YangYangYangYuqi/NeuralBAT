@@ -1,0 +1,88 @@
+dataset: MAZE
+checkpoint_seed: 1
+training_sessions:
+- MAZE000128
+sessions:
+  MAZE000128: 000128
+weights:
+  decoder: weights/maze/decoder.pth
+  encoder: weights/maze/encoder.pth
+weights_sha256:
+  decoder: 6f28b5c168d3782950e0fc0997919b59dbc3f8ff34d301026dbb736445edd16b
+  encoder: dd5a7f8a558a2d82bac0fedb3ebbd4525df84b8cbde29609a30f0ef560bea162
+encoder:
+  data:
+    set_dir:
+      MAZE_data_dir: MAZE/
+    nb_inputs:
+      MAZE: 192
+    data_len:
+      MAZE: 192
+    sample_duration: 1
+    feedback_encoder_group_training: false
+    feedback_encoder_retrain_group_names:
+    - indy01_03
+    - loco01_03
+    - indy_201609xx
+    - loco_20170215_and_before
+    feedback_encoder_retrain_groups: {}
+    trial_map_canvas_n_sigma: 3.0
+    dryad_co_trial_window_mode: gocue_to_next_gocue
+    eval_interval_mode: full
+  model:
+    feedback_mlp_feedbackFC: false
+    feedback_AE_Renderer_Loss_Curriculum_kernel_end:
+    - 3
+    - 3
+  training:
+    batchsize_pretrain: 800
+    batchsize_finetuning: 180
+    validation_interval: 4
+    nb_epochs_train: 80
+    nb_epochs_pretrain: 800
+    earlystop_patience: 40
+  pretrain_monkeys:
+  - loco
+  - indy
+  - C05
+  - MAZE
+  train_monkeys:
+  - MAZE
+decoder:
+  data:
+    set_dir:
+      MAZE_data_dir: MAZE/
+    nb_inputs:
+      MAZE: 192
+    data_len:
+      MAZE: 192
+    sample_duration: 2.0
+    feedback_encoder_group_training: false
+    feedback_encoder_retrain_group_names:
+    - indy01_03
+    - loco01_03
+    - indy_201609xx
+    - loco_20170215_and_before
+    feedback_encoder_retrain_groups: {}
+    trial_map_canvas_n_sigma: 3
+    dryad_co_trial_window_mode: gocue_to_next_gocue
+    eval_interval_mode: poyo_nlb
+  model:
+    feedback_mlp_feedbackFC: from_q
+    feedback_AE_Renderer_Loss_Curriculum_kernel_end:
+    - 1
+    - 1
+  training:
+    batchsize_pretrain: 800
+    batchsize_finetuning: 580
+    validation_interval: 1
+    nb_epochs_train: 800
+    nb_epochs_pretrain: 800
+    earlystop_patience: 120
+  pretrain_monkeys:
+  - loco
+  - indy
+  - C05
+  - MAZE
+  train_monkeys:
+  - MAZE

@@ -1,0 +1,315 @@
+initializer:
+  sigma_u: 0.5
+  nu: 20
+  alpha: 0.9
+  compute_nu: true
+data:
+  dt: 0.004
+  nb_outputs: 2
+  zscore: true
+  padding: copy
+  ratio_val: 0.1
+  random_val: false
+  extend_data: true
+  Train_BarrierTargetMask: false
+  Train_BarrierTargetMask_only: false
+  Synthetic_Trajectory: false
+  trial_map_canvas_mode: normalized
+  trial_map_canvas_target_px: 3.0
+  trial_map_cursor_interp: 1
+  trial_map_feedback_future_horizon: 0
+  dryad_include_failed_trials: false
+  keyframe_soft_rolling_coords: false
+  keyframe_soft_rolling_window: 15
+  keyframe_soft_rolling_confidence_power: 1.0
+  keyframe_use_smooth_rolling_velocity_coords: false
+  keyframe_rolling_velocity_smooth_window: 5
+  continuous_trial: true
+  continuous_test_trial: true
+  continuous_test_BarrierTargetMask: false
+  test_barrier_only: false
+  test_no_barrier_only: false
+  mix_continuous_uncontinuous: false
+  scale_target_to_cursor: true
+  remove_segments_inactive: false
+  trial_align_field: go_cue_time
+  trial_align_start: 0
+  trial_align_end: null
+  eval_interval_start: -0.05
+  eval_interval_end: 0.65
+  p_drop: 0.0
+  p_insert: 0.0
+  jitter_sigma: 0.0
+  zscore_scope: session_all
+dtype: float32
+model:
+  name: tinyRSNN-attention
+  seq_forward: true
+  spike_after_dynamic: false
+  multiSyn_LIF: false
+  adaptive_bn: false
+  Rep_Linear: false
+  separate_brain_area: false
+  firingRate_Decoder: false
+  BatchNorm: true
+  output_BN: false
+  multi_BN: false
+  Layer_init: true
+  area_wise: false
+  no_MLP: false
+  readout_MLP: false
+  pretrain_forze: false
+  reshape_num: 4
+  batch_reset: true
+  trial_warm_up_step: 0
+  trial_warm_up_gain: 0
+  trial_position_reset: false
+  output_feedback: true
+  output_crossAttention: false
+  output_feedback_timestep: 16
+  output_feedback_V2: false
+  output_feedback_V3: false
+  output_feedback_V4: false
+  keyframe_plan_mode: scheduled_sampling
+  keyframe_plan_input_size: 5
+  keyframe_plan_include_velocity: false
+  keyframe_plan_use_relative: true
+  keyframe_plan_detach_input: true
+  keyframe_plan_injection: readout
+  keyframe_plan_output_mode: absolute
+  keyframe_plan_anchor_alpha: 0.05
+  keyframe_plan_delta_max: 0.05
+  keyframe_velocity_plan_output_mode: absolute
+  keyframe_velocity_plan_ema_beta: 0.2
+  keyframe_plan_reset_on_trial: true
+  keyframe_plan_teacher_forcing_ratio_start: 1.0
+  keyframe_plan_teacher_forcing_ratio_end: 0.0
+  keyframe_plan_teacher_forcing_max_epoch_ratio: 0.75
+  keyframe_plan_hidden_size: 128
+  keyframe_plan_feedback_detach: true
+  keyframe_plan_neural_only: false
+  keyframe_plan_zero_init_injection: true
+  keyframe_plan_warmup_epochs: 0
+  keyframe_plan_eval_mode: null
+  diag_pos2vel: false
+  diag_keyframe_vel: false
+  dynamic_map: true
+  self_and_crossAttention: false
+  feedback_max_epoch_ratio: 0.3
+  feedback_teacher_forcing_ratio_start: 0.8
+  feedback_teacher_forcing_ratio_end: 0
+  feedback_query_fusion: env_only
+  feedback_query_fusion_alpha_init: 0.0
+  feedback_query_fusion_alpha_trainable: true
+  feedback_depth: 1
+  feedback_kernel:
+  - 7
+  feedback_stride:
+  - 4
+  feedback_padding: 0
+  feedback_reach_detect: false
+  feedback_multi_channel_map: true
+  feedback_mark_target: true
+  feedback_AE: false
+  feedback_AE_Renderer: false
+  feedback_AE_RendererV4: false
+  feedback_AE_RendererV4_step: 4
+  feedback_AE_RendererV4_RLIF: true
+  feedback_AE_RendererV4_renderer: conv
+  feedback_AE_RendererV5: true
+  feedback_AE_RendererV5_RLIF: true
+  feedback_AE_RendererV5_hidden_size: 128
+  feedback_source_ablation: static_dynamic
+  feedback_AE_Renderer_spk_input: false
+  feedback_AE_Renderer_seq_len: 36
+  feedback_AE_match_gt_history_to_input: false
+  feedback_AE_velocity_aux: false
+  feedback_AE_velocity_aux_weight: 0.0
+  feedback_AE_velocity_aux_hidden: 64
+  feedback_AE_train: false
+  feedback_intermediate_channels: 4
+  feedback_trial_reset: false
+  feedback_AE_Renderer_normalize_ae_input_env: true
+  feedback_Target_add: false
+  feedback_AE_Renderer_Loss: CurriculumGaussianTarget_weighted_MSELoss
+  feedback_AE_Renderer_WeightedChannelMSELoss:
+  - 1
+  - 20
+  - 20
+  feedback_AE_Renderer_Loss_kernel_size:
+  - 21
+  - 5
+  feedback_AE_Renderer_Loss_sigma:
+  - 3
+  - 1
+  feedback_AE_Renderer_Loss_Curriculum_sigma_end:
+  - 0.6
+  - 0.3
+  feedback_AE_dir: null
+  feedback_AE_retrain_strict_load: true
+  feedback_generate_map: false
+  KF_delta_predict: false
+  KF_inner_step: false
+  step_training: false
+  step_num: 3
+  multi_hidden: false
+  hidden_shortcut: false
+  nb_linear_hidden: 0
+  linear_hidden_size:
+  - 192
+  linear_hidden_dim:
+  - 1
+  linear_hidden_recurrent:
+  - true
+  nb_conv_hidden: 0
+  conv_hidden_stride:
+  - 2
+  conv_hidden_recurrent:
+  - true
+  conv_hidden_kernel_size:
+  - 5
+  conv_hidden_nb_filters:
+  - 6
+  linear_encode_size:
+  - 4
+  - 256
+  forward_shortcut: false
+  nb_Attention_hidden: 1
+  nb_Attention_embed:
+  - 4
+  nb_Attention_head:
+  - 4
+  Attention_parameter_scale: 1
+  Attention_qkv_mix: false
+  Attention_qkv: conv_linear
+  Attention_hidden_recurrent_qkv:
+  - false
+  commom_linear: false
+  Attention_hidden_size:
+  - 48
+  Linear_bias: false
+  Attention_kernel_size:
+  - 3
+  Attention_conv_stride:
+  - 1
+  kvOnly: false
+  kFC: true
+  kFCforHead: false
+  Repconv: true
+  Attention_recurrent:
+  - true
+  shortcut: true
+  shortcut_opFlag: false
+  shortcut_Linear: true
+  MLP_size:
+  - 128
+  MLP_id_map: false
+  Attention_hidden_recurrent_MLP:
+  - true
+  rep_hidden: false
+  nb_hidden: 1
+  hidden_size:
+  - 64
+  recurrent:
+  - true
+  tau_mem: 0.02
+  tau_syn: 0.01
+  stochastic: false
+  dropout_p: 0.3
+  het_timescales: true
+  het_timescales_readout: true
+  learn_timescales: true
+  learn_timescales_readout: true
+  delta_synapses: false
+  is_half: false
+  multiple_readouts: true
+  tau_mem_readout: 0.05
+  tau_syn_readout: 0.01
+  readouts:
+    ro1:
+      type: default
+    ro2:
+      type: default
+      tau_syn: 0.005
+      tau_mem: 0.02
+    ro3:
+      type: default
+      tau_syn: 0.02
+      tau_mem: 0.02
+    ro4:
+      type: default
+      tau_syn: 0.01
+      tau_mem: 0.03
+    ro5:
+      type: default
+      tau_syn: 0.03
+      tau_mem: 0.1
+  multi_predict: true
+training:
+  SG_beta: 20
+  loss: RMSE
+  mask_early_timesteps: false
+  nb_masked_timesteps: 20
+  integrated_position_loss_weight: 0.0
+  tv_weight: 0.1
+  tv_p: 1
+  loss_weights:
+    velocity: 1.0
+    position: 1.0
+    key_frame_velocity: 0.1
+    key_frame_acceleration: 0.1
+    rolling_spatial_coords: 0.2
+    rolling_velocity_coords: 0.1
+    rolling_acceleration_coords: 0.1
+    temporal_confidence: 0.1
+  temporal_confidence_positive_weight: 5.0
+  temporal_confidence_gamma: 1.0
+  optimizer: SMORMS3
+  optimizer_trainable_only: true
+  train_metric_interval: 1
+  valid_metric_interval: 1
+  earlystop_wait_for_teacher_forcing_end: true
+  verbose: true
+  earlystop: loss
+  earlystop_min_delta: 2.0e-05
+  restore_best_weights: true
+  earlystop_min_epochs: 1
+  earlystop_ema_alpha: 0.5
+  earlystop_restart_epochs: 0
+  earlystop_restart_lr_factor: 0.1
+  earlystop_save_update_checkpoint: false
+  LB_L2_strength: 100
+  LB_L2_thresh: 0.001
+  UB_L2_strength: 0
+  UB_L2_thresh: 10
+  lr_scheduler: cosine
+  lr: 0.002
+  is_prune: false
+  nb_epochs_retrain: 400
+  prune_percentage_start: 0.02
+  tolerance: 0.01
+  prune_precision:
+  - 0.04
+  - 0.01
+  max_prune_percentage: 0.2
+  is_plot_pruning: true
+  is_pruning_ver: true
+testFlag: false
+attentionFlag: true
+Nosyn: false
+neuro_stork_like: true
+with_S1: false
+predict_value:
+- velocity
+- position
+trial_map_feedback: true
+output_feedback_add_keyFrame: false
+keyFrame_pred_only: false
+check_point_save: 0
+multi_cuda: false
+gpu_ids:
+- 0
+- 1
+nb_workers: 4
+seed: 1
+device: cpu

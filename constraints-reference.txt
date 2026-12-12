@@ -1,0 +1,15 @@
+# Core dependencies used for the reference run on Windows, Python 3.11.10.
+# Install the PyTorch CPU wheel first. The STORK and Randman commits are pinned in requirements.txt.
+torch==2.5.1
+snntorch==0.7.0
+numpy==2.2.6
+scipy==1.15.3
+h5py==3.16.0
+pandas==2.3.3
+pynwb==4.2.0
+hdmf==6.2.0
+hydra-core==1.3.2
+omegaconf==2.3.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+seaborn==0.13.2

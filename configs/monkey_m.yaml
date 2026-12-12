@@ -1,0 +1,130 @@
+dataset: Mihili_CO
+checkpoint_seed: 1
+training_sessions:
+- Mihili_CO_01
+- Mihili_CO_02
+sessions:
+  Mihili_CO_01: Mihili_20140203_001
+  Mihili_CO_02: Mihili_20140211_001
+  Mihili_CO_03: Mihili_20140217_001
+  Mihili_CO_04: Mihili_20140218_001
+  Mihili_CO_05: Mihili_20140225_001
+  Mihili_CO_06: Mihili_20140227_001
+  Mihili_CO_07: Mihili_20140228_001
+  Mihili_CO_08: Mihili_20140303_001
+  Mihili_CO_09: Mihili_20140304_001
+  Mihili_CO_10: Mihili_20140306_001
+  Mihili_CO_11: Mihili_20140307_001
+weights:
+  decoder: weights/monkey_m/decoder.pth
+  encoder: weights/monkey_m/encoder.pth
+weights_sha256:
+  decoder: e347dd6d23ac4b6245f84ec0a5ffe9b355fed392d53fcee37faacce2c575e669
+  encoder: 72ffa49e836f3068eca7f2f5ef322319ceaf036c9d60de63a69ae0a689a40d8b
+encoder:
+  data:
+    set_dir:
+      Dryad_Mihili_CO_data_dir: Dryad/Mihili_CO_2014/
+    nb_inputs:
+      Mihili_CO: 96
+    data_len:
+      Mihili_CO: 96
+    sample_duration: 1
+    feedback_encoder_group_training: true
+    feedback_encoder_retrain_group_names:
+    - Mihili_CO_CRRL
+    feedback_encoder_retrain_groups: {}
+    trial_map_canvas_n_sigma: 4
+    dryad_co_trial_window_mode: gocue_to_next_gocue
+    evaluate_all_trials_as_test: false
+    dryad_mihili_co_target_trial_offset: auto
+    eval_interval_mode: full
+  model:
+    feedback_mlp_feedbackFC: false
+    feedback_AE_Renderer_Loss_Curriculum_kernel_end:
+    - 3
+    - 3
+  training:
+    batchsize_pretrain: 800
+    batchsize_finetuning: 180
+    validation_interval: 4
+    nb_epochs_train: 80
+    nb_epochs_pretrain: 800
+    earlystop_patience: 40
+  pretrain_monkeys:
+  - loco
+  - indy
+  - C05
+  - MAZE
+  train_monkeys:
+  - Mihili_CO
+decoder:
+  data:
+    set_dir:
+      Dryad_Mihili_CO_data_dir: Dryad/Mihili_CO_2014/
+    nb_inputs:
+      Mihili_CO: 96
+    data_len:
+      Mihili_CO: 96
+    sample_duration: 2.0
+    feedback_encoder_group_training: true
+    feedback_encoder_retrain_group_names:
+    - Mihili_CO_CRRL
+    feedback_encoder_retrain_groups: {}
+    trial_map_canvas_n_sigma: 4
+    dryad_co_trial_window_mode: gocue_to_next_gocue
+    evaluate_all_trials_as_test: false
+    dryad_mihili_co_target_trial_offset: auto
+    eval_interval_mode: full
+  model:
+    feedback_mlp_feedbackFC: from_q
+    feedback_AE_Renderer_Loss_Curriculum_kernel_end:
+    - 1
+    - 1
+  training:
+    batchsize_pretrain: 600
+    batchsize_finetuning: 800
+    validation_interval: 4
+    nb_epochs_train: 800
+    nb_epochs_pretrain: 800
+    earlystop_patience: 120
+  pretrain_monkeys:
+  - Mihili_CO
+  train_monkeys:
+  - Mihili_CO
+continuation:
+  data:
+    set_dir:
+      Dryad_Mihili_CO_data_dir: Dryad/Mihili_CO_2014/
+    nb_inputs:
+      Mihili_CO: 96
+    data_len:
+      Mihili_CO: 96
+    sample_duration: 2.0
+    feedback_encoder_group_training: true
+    feedback_encoder_retrain_group_names:
+    - Mihili_CO_CRRL
+    feedback_encoder_retrain_groups: {}
+    trial_map_canvas_n_sigma: 4
+    dryad_co_trial_window_mode: gocue_to_end
+    evaluate_all_trials_as_test: false
+    dryad_mihili_co_target_trial_offset: auto
+    eval_interval_mode: full
+  model:
+    feedback_mlp_feedbackFC: from_q
+    feedback_AE_Renderer_Loss_Curriculum_kernel_end:
+    - 1
+    - 1
+  training:
+    batchsize_pretrain: 600
+    batchsize_finetuning: 800
+    validation_interval: 4
+    nb_epochs_train: 800
+    nb_epochs_pretrain: 40
+    earlystop_patience: 120
+  pretrain_monkeys:
+  - Mihili_CO
+  train_monkeys:
+  - Mihili_CO
+evaluation:
+  continuous_test_trial: false
